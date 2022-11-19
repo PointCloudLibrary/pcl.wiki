@@ -7,8 +7,8 @@
 - [Generating Documentation](#generating-documentation)
 
 # Task list
-- [ ] Go through all PR for the milestone
-- [ ] Generate PR for upgrading [CHANGES.md](https://github.com/PointCloudLibrary/pcl/blob/master/CHANGES.md) with the help of [`.dev/scripts/generate_changelog.py`](https://github.com/PointCloudLibrary/pcl/blob/master/.dev/scripts/generate_changelog.py)
+- [ ] Go through all PRs for the milestone
+- [ ] Create a PR for updating [CHANGES.md](https://github.com/PointCloudLibrary/pcl/blob/master/CHANGES.md), see [Creating the Change Log](#creating-the-change-log) 
 - [ ] Create a pre-release via [the release pipeline](#running-the-release-pipeline)
 - [ ] Announce to community for testing
 - [ ] (For minor release only) Revert whatever unintentional API/ABI breakage that might have occurred in the release branch
@@ -25,7 +25,7 @@
 
 # Creating the Change Log
 
-`.dev/scripts/generate_changelog.py` is a Python3 script which generates a markdown Change Log between the last released version and the current commit.
+[`.dev/scripts/generate_changelog.py`](https://github.com/PointCloudLibrary/pcl/blob/master/.dev/scripts/generate_changelog.py) is a Python3 script which generates a markdown Change Log between the last released version and the current commit.
 
 The generated log lists the most important changes first, like new features and API changes among others, and then proceeds to provide an extensive change list for each individual module.
 
@@ -46,6 +46,8 @@ The tool has a few 3rd party dependencies:
 
 ## Usage
 
+First, go through all PRs since the last release and make sure each PR has a good title and appropriate labels (`https://github.com/PointCloudLibrary/pcl/pulls?q=is%3Apr+is%3Aclosed+sort%3Aupdated-desc+merged%3A%3E%3DYYYY-MM-DD` where YYYY, MM, and DD are years, month, and day of the last release).
+
 ```
 # Most important changes
 $ .dev/scripts/generate_change.py
@@ -62,7 +64,7 @@ To use the GitHub authentication, the facility needs to be added to the script
 
 ### Caching PR Data
 
-Fetching PR data from GitHub is not exactly slow but also not exactly fast. In conjunction with the request rate restrictions, it made it worthwhile to cache the PR data fetched into a file. This is arguably only relevant for development purposes. Specifying the option `--cache` makes the script serialize all the data to a JSON file. If the cache is used no request are made to GitHub.
+Fetching PR data from GitHub is not exactly slow but also not exactly fast. In conjunction with the request rate restrictions, it made it worthwhile to cache the PR data fetched into a file. This is arguably only relevant for development purposes. Specifying the option `--save` makes the script serialize all the data to a JSON file. If the cache is used no request are made to GitHub.
 
 ```
 # Save PR data from a file
@@ -89,7 +91,7 @@ $ .dev/scripts/generate_change.py --load FILENAME
 
 ![First Dialog](images/run-dialog.png)
 
-4. Set the `RC` (release candidate) and `VERSION` appropriately. `VERSION` should be in semver format, while `RC` should be 0 for a release and non-zero for alpha releases
+4. Set the `RC` (release candidate) and `VERSION` appropriately. `VERSION` should be in semver format (e.g. `1.12.1` or `1.13.0`), while `RC` should be 0 for a release and non-zero for alpha releases (e.g. `1` for the first release candidate)
 
 ![Set variables](imeages/set-variables.png)
 
@@ -134,6 +136,8 @@ $ make -j package
 ```
 
 # Generating Documentation
+
+**Note: these steps are currently not used, as the CI generates and pushes the documentation for every commit on master**
 
 In the steps below replace VERSION with the actual release version.
 
