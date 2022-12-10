@@ -15,12 +15,11 @@
 - [ ] Fix issues exposed in pre-release
 - [ ] (If needed) Update changelog
 - [ ] Create more pre-releases if needed, else move onto release
-- [ ] Bump version via `.dev/scripts/bump_release.bash X.Y.Z`
-- [ ] Commit, push, merge and run the release pipeline again
-- [ ] Send announcements to the community forums
-- [ ] Fetch all tags from PCL's repository
-- [ ] Run `.dev/scripts/bump_post_release` to bump version again
-- [ ] Commit, push and merge
+- [ ] Bump version via `.dev/scripts/bump_release.bash X.Y.Z`, commit, push, and merge
+- [ ] Run [the release pipeline](#running-the-release-pipeline) again
+- [ ] Send announcements to the community forums (e.g. Discord)
+- [ ] Fetch all tags from PCL's repository, e.g. with `git fetch --tags`
+- [ ] Run `.dev/scripts/bump_post_release` to bump version again, commit, push and merge
 - [ ] Throw a party!
 
 # Creating the Change Log
