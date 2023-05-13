@@ -8,10 +8,10 @@
 
 # Task list
 - [ ] Go through all PRs for the milestone
-- [ ] Create a PR for updating [CHANGES.md](https://github.com/PointCloudLibrary/pcl/blob/master/CHANGES.md), see [Creating the Change Log](#creating-the-change-log) 
+- [ ] Create and merge a PR for updating [CHANGES.md](https://github.com/PointCloudLibrary/pcl/blob/master/CHANGES.md), see [Creating the Change Log](#creating-the-change-log) 
 - [ ] Create a pre-release via [the release pipeline](#running-the-release-pipeline)
-- [ ] Announce to community for testing
-- [ ] (For minor release only) Revert whatever unintentional API/ABI breakage that might have occurred in the release branch
+- [ ] Announce to community for testing (e.g. Discord)
+- [ ] (For minor release only) Revert whatever unintentional API/ABI breakage that might have occurred in the release branch (can be tested with [this script](https://github.com/PointCloudLibrary/pcl/blob/master/.github/generate_abi_reports.sh))
 - [ ] Fix issues exposed in pre-release
 - [ ] (If needed) Update changelog
 - [ ] Create more pre-releases if needed, else move onto release
