@@ -7,7 +7,7 @@
 - [Generating Documentation](#generating-documentation)
 
 # Task list
-- [ ] Go through all PRs for the milestone
+- [ ] Go through all PRs for the milestone ([e.g. like this](https://github.com/PointCloudLibrary/pcl/pulls?q=is%3Apr+merged%3A%3E%3D2023-05-10), where the date is the date of the previous release), make sure appropriate labels and clear title are set
 - [ ] Create and merge a PR for updating [CHANGES.md](https://github.com/PointCloudLibrary/pcl/blob/master/CHANGES.md), see [Creating the Change Log](#creating-the-change-log) 
 - [ ] Create a pre-release via [the release pipeline](#running-the-release-pipeline)
 - [ ] Announce to community for testing (e.g. Discord)
